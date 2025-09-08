@@ -1,0 +1,28 @@
+name: Welcome with Reactions
+
+on:
+  issues:
+    types: [opened, closed]
+  pull_request_target:
+    types: [opened, closed]
+
+permissions: {}
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: plbstl/first-contribution@35abdca54f08c90066030e164ecce54b38f9df8f
+        with:
+          issue-opened-msg: Welcome, @{fc-author}! Thanks for opening your first issue.
+          pr-opened-msg: Thanks for your first PR, @{fc-author}!
+          issue-completed-msg: |
+            ### Hey @{fc-author}!
+
+            Thank you for your contribution. We appreciate it and hope to see you again!
+          pr-merged-msg: issue-completed-msg
+          pr-closed-msg: issue-completed-msg
+          reactions: heart, rocket
